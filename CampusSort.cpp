@@ -32,10 +32,8 @@ void mergeRange(std::vector<RoomRecord>& rooms,
     Size right = mid;
     Size out = first;
 
- while (left < mid && right < last)
+    while (left < mid && right < last)
     {
-        // Take the right record only if it is strictly smaller,
-        // so the left record wins when the keys are equal.
         if (comesBefore(rooms[right], rooms[left]))
         {
             buffer[out++] = std::move(rooms[right++]);
@@ -46,7 +44,7 @@ void mergeRange(std::vector<RoomRecord>& rooms,
         }
     }
 
-while (left < mid)
+    while (left < mid)
     {
         buffer[out++] = std::move(rooms[left++]);
     }
@@ -60,4 +58,15 @@ while (left < mid)
         rooms[i] = std::move(buffer[i]);
     }
 }
+}
+
+void sortRooms(std::vector<RoomRecord>& rooms)
+{
+    if (rooms.size() < 2)
+    {
+        return;
+    }
+
+    std::vector<RoomRecord> buffer(rooms.size());
+    mergeRange(rooms, buffer, 0, rooms.size());
 }
