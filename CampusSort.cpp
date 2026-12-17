@@ -14,3 +14,20 @@ bool comesBefore(const RoomRecord& a, const RoomRecord& b)
     }
     return a.id < b.id;
 }
+
+void mergeRange(std::vector<RoomRecord>& rooms,
+                std::vector<RoomRecord>& buffer,
+                Size first, Size last)
+{
+    if (last - first < 2)
+    {
+        return;
+    }
+
+    const Size mid = first + (last - first) / 2;
+    mergeRange(rooms, buffer, first, mid);
+    mergeRange(rooms, buffer, mid, last);
+
+    Size left = first;
+    Size right = mid;
+    Size out = first;
